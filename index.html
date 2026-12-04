@@ -1,11 +1,164 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EL RINCON DE LAS POLERAS</title>
+    <title>El Rincón de las Poleras</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link href="https://googleapis.com" rel="stylesheet">
 </head>
 <body>
-    <h1>hola mundo</h1>
+
+    <!-- Navegación -->
+    <header class="navbar">
+        <div class="container nav-content">
+            <a href="#" class="logo">El Rincón de las <span>Poleras</span></a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#catalogo">Colores</a></li>
+                    <li><a href="#servicios">Servicios</a></li>
+                    <li><a href="#cotizador">Cotizar</a></li>
+                    <li><a href="#ubicacion">Ubicación</a></li>
+                </ul>
+            </nav>
+            <a href="https://wa.me" target="_blank" class="btn-whatsapp-nav">WhatsApp</a>
+        </div>
+    </header>
+
+    <!-- Sección Principal (Hero) -->
+    <section class="hero">
+        <div class="container hero-content">
+            <span class="badge">📍 Av. Tumusla - La Paz, Bolivia</span>
+            <h1>Poleras Básicas y Estampados Personalizados</h1>
+            <p>19 colores disponibles en algodón de calidad. Ventas por mayor y menor desde <strong>Bs 20</strong> con envíos a todo el país.</p>
+            <div class="hero-buttons">
+                <a href="#cotizador" class="btn-primary">Cotizar Pedido</a>
+                <a href="https://wa.me" target="_blank" class="btn-secondary">Ver Catálogo WhatsApp</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catálogo Interactivo de Colores -->
+    <section id="catalogo" class="section">
+        <div class="container">
+            <h2 class="section-title">Nuestra Paleta de 19 Colores</h2>
+            <p class="section-subtitle">Haz clic en un color para seleccionarlo en el cotizador rápido</p>
+            
+            <div class="color-grid" id="colorGrid">
+                <!-- Los colores se cargan dinámicamente con JS -->
+            </div>
+            <p class="selected-color-text">Color seleccionado: <strong id="selectedColorName">Negro</strong></p>
+        </div>
+    </section>
+
+    <!-- Servicios -->
+    <section id="servicios" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title">Nuestros Servicios</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="icon">👕</div>
+                    <h3>Poleras Básicas</h3>
+                    <p>Poleras lisas de algodón en tallas S, M, L y XL. Ideales para uso diario o para tu propia marca desde Bs 20.</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon">🎨</div>
+                    <h3>Estampado DTF</h3>
+                    <p>Impresión de alta durabilidad y colores vivos con tus logos, diseños, nombres o fotos a pedido.</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon">🏆</div>
+                    <h3>Pedidos por Mayor</h3>
+                    <p>Precios especiales para fraternidades, promociones, universidades, equipos deportivos y empresas.</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon">🇧🇴</div>
+                    <h3>Envíos Nacionales</h3>
+                    <p>Realizamos despachos seguros a los 9 departamentos de Bolivia previa coordinación.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cotizador Rápido hacia WhatsApp -->
+    <section id="cotizador" class="section">
+        <div class="container">
+            <div class="quote-box">
+                <h2>Arma tu Pedido y Cotiza por WhatsApp</h2>
+                <p>Completa los detalles y te responderemos al instante con el precio exacto.</p>
+                
+                <form id="quoteForm" class="quote-form">
+                    <div class="form-group">
+                        <label for="tipoPedido">Tipo de Producto</label>
+                        <select id="tipoPedido" required>
+                            <option value="Polera Básica Lisa">Polera Básica Lisa (Desde Bs 20)</option>
+                            <option value="Polera con Estampado DTF">Polera con Estampado Personalizado</option>
+                            <option value="Pedido por Mayor (Docena/Fraternidad/Empresa)">Pedido por Mayor (12+ unidades)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="colorInput">Color</label>
+                            <input type="text" id="colorInput" value="Negro" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cantidadInput">Cantidad (unidades)</label>
+                            <input type="number" id="cantidadInput" min="1" value="1" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tallasInput">Tallas y detalles del estampado (opcional)</label>
+                        <textarea id="tallasInput" rows="3" placeholder="Ej: 2 talla M, 3 talla L. Quiero estampar el logo de mi equipo en el pecho."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="numeroWhatsapp">Enviar consulta a:</label>
+                        <select id="numeroWhatsapp">
+                            <option value="59176679653">Línea Principal (76679653)</option>
+                            <option value="59177794935">Línea Secundaria (77794935)</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn-primary btn-full">Enviar Cotización por WhatsApp</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ubicación y Contacto -->
+    <section id="ubicacion" class="section bg-dark text-white">
+        <div class="container location-grid">
+            <div class="location-info">
+                <h2>Visítanos en La Paz</h2>
+                <ul class="info-list">
+                    <li><strong>📍 Dirección:</strong> Av. Tumusla, Galería Tumusla (Pasaje Tumusla), 1.er piso, Oficina 46 (pasando calle Tablada hacia esquina Ortega).</li>
+                    <li><strong>🕒 Horario:</strong> Lunes a Sábado de 9:30 a. m. a 7:00 p. m. <em>(Recomendamos escribir antes por si estamos en entregas)</em>.</li>
+                    <li><strong>📱 WhatsApp:</strong> 76679653 / 77794935</li>
+                    <li><strong>🎵 TikTok:</strong> <a href="https://tiktok.com" target="_blank">@el.rincn.de.las.p59</a></li>
+                </ul>
+            </div>
+            <div class="map-container">
+                <!-- Mapa embebido centrado en Av. Tumusla, La Paz -->
+                <iframe 
+                    src="https://google.com" 
+                    width="100%" 
+                    height="300" 
+                    style="border:0; border-radius: 10px;" 
+                    allowfullscreen="" 
+                    loading="lazy">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 El Rincón de las Poleras - La Paz, Bolivia. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
 </body>
 </html>
