@@ -1,4 +1,45 @@
-// Lista de los 19 colores disponibles en tienda
+// =========================================
+// CONTROL DEL SIDEBAR PLEGABLE IZQUIERDO
+// =========================================
+const sidebar = document.getElementById('sidebar');
+const sidebarToggle = document.getElementById('sidebarToggle');
+const toggleIcon = document.getElementById('toggleIcon');
+const mainWrapper = document.getElementById('mainWrapper');
+const sidebarLinks = document.querySelectorAll('.sidebar-link');
+
+// En pantallas pequeñas, inicia oculto por defecto
+if (window.innerWidth <= 768) {
+    sidebar.classList.add('collapsed');
+    mainWrapper.classList.add('expanded');
+    toggleIcon.textContent = '▶';
+}
+
+// Alternar visibilidad al presionar la pestaña izquierda
+sidebarToggle.addEventListener('click', () => {
+    sidebar.classList.toggle('collapsed');
+    mainWrapper.classList.toggle('expanded');
+
+    if (sidebar.classList.contains('collapsed')) {
+        toggleIcon.textContent = '▶';
+    } else {
+        toggleIcon.textContent = '◀';
+    }
+});
+
+// En celulares, ocultar automáticamente el menú al hacer clic en un atajo
+sidebarLinks.forEach(link => {
+    link.addEventListener('click', () => {
+        if (window.innerWidth <= 768) {
+            sidebar.classList.add('collapsed');
+            mainWrapper.classList.add('expanded');
+            toggleIcon.textContent = '▶';
+        }
+    });
+});
+
+// =========================================
+// CATÁLOGO DE 19 COLORES
+// =========================================
 const coloresDisponibles = [
     { nombre: "Negro", hex: "#111111" },
     { nombre: "Blanco", hex: "#FFFFFF" },
@@ -25,7 +66,6 @@ const colorGrid = document.getElementById('colorGrid');
 const selectedColorName = document.getElementById('selectedColorName');
 const colorInput = document.getElementById('colorInput');
 
-// Renderizar las tarjetas de colores
 coloresDisponibles.forEach((color, index) => {
     const item = document.createElement('div');
     item.className = `color-item ${index === 0 ? 'active' : ''}`;
@@ -35,11 +75,8 @@ coloresDisponibles.forEach((color, index) => {
     `;
 
     item.addEventListener('click', () => {
-        // Quitar clase activa anterior
         document.querySelectorAll('.color-item').forEach(el => el.classList.remove('active'));
         item.classList.add('active');
-
-        // Actualizar texto e input del cotizador
         selectedColorName.textContent = color.nombre;
         colorInput.value = color.nombre;
     });
@@ -47,7 +84,9 @@ coloresDisponibles.forEach((color, index) => {
     colorGrid.appendChild(item);
 });
 
-// Envío del formulario directo a WhatsApp
+// =========================================
+// COTIZADOR DIRECTO A WHATSAPP
+// =========================================
 const quoteForm = document.getElementById('quoteForm');
 
 quoteForm.addEventListener('submit', function(e) {
