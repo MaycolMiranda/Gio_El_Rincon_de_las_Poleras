@@ -3,119 +3,84 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>El Rincón de las Poleras | Poleras Básicas y Estampados en La Paz</title>
-    <link rel="stylesheet" href="assets/css/styles.css">
+    <title>El Rincón de las Poleras</title>
+    <!-- ENLACE CORREGIDO A GOOGLE FONTS -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
 
-    <!-- Aquí se carga components/header.html (Sidebar plegable + Barra superior) -->
+    <!-- Contenedor Header -->
     <div id="header-container"></div>
 
-    <!-- Contenedor Principal -->
+    <!-- Contenedor Principal (Con el layout de Grid para el Scroll) -->
     <div class="main-wrapper" id="mainWrapper">
 
-        <!-- Sección Principal (Hero) -->
-        <section id="inicio" class="hero">
-            <div class="container hero-content">
-                <span class="badge">📍 Av. Tumusla - La Paz, Bolivia</span>
-                <h1>Poleras Básicas y Estampados Personalizados</h1>
-                <p>19 colores disponibles en algodón de calidad. Ventas por mayor y menor desde <strong>Bs 20</strong> con envíos a todo el país.</p>
-                <div class="hero-buttons">
-                    <a href="#cotizador" class="btn-primary">Cotizar Pedido</a>
-                    <a href="https://wa.me" target="_blank" class="btn-secondary">Ver Catálogo WhatsApp</a>
+        <!-- SECCIÓN PRINCIPAL A PANTALLA COMPLETA -->
+        <section id="inicio" class="fullscreen">
+            <div class="hero-content">
+                <h1>El Rincón de las <br><span>Poleras</span> 👇</h1>
+                <p>Calidad y diseño en La Paz, Bolivia</p>
+            </div>
+        </section>
+
+        <!-- 1. VENTA DE POLERAS (Color Base: Azul Oscuro) -->
+        <section class="content-section bg-section-1">
+            <div class="side-by-side">
+                <div class="side-by-side__image">
+                    <img src="https://picsum.photos/seed/shirt1/600/400" alt="Venta de Poleras">
+                </div>
+                <div class="side-by-side__text">
+                    <h2>Venta de Poleras de Todo Tipo</h2>
+                    <p>Contamos con una amplia variedad de poleras básicas, oversize, cuellos redondos y camisas. Disponibles en 19 colores con algodón de la mejor calidad.</p>
+                    <a href="https://wa.me/59176679653?text=Hola,%20quiero%20ver%20el%20cat%C3%A1logo%20de%20poleras" target="_blank" class="btn-primary">Ver Catálogo por WhatsApp</a>
                 </div>
             </div>
         </section>
 
-        <!-- Catálogo Interactivo de Colores -->
-        <section id="catalogo" class="section">
-            <div class="container">
-                <h2 class="section-title">Nuestra Paleta de 19 Colores</h2>
-                <p class="section-subtitle">Haz clic en un color para seleccionarlo en el cotizador rápido</p>
-                
-                <div class="color-grid" id="colorGrid"></div>
-                <p class="selected-color-text">Color seleccionado: <strong id="selectedColorName">Negro</strong></p>
-            </div>
-        </section>
-
-        <!-- Servicios -->
-        <section id="servicios" class="section bg-light">
-            <div class="container">
-                <h2 class="section-title">Nuestros Servicios</h2>
-                <div class="services-grid">
-                    <div class="service-card">
-                        <div class="icon">👕</div>
-                        <h3>Poleras Básicas</h3>
-                        <p>Poleras lisas de algodón en tallas S, M, L y XL. Ideales para uso diario o para tu propia marca desde Bs 20.</p>
-                    </div>
-                    <div class="service-card">
-                        <div class="icon">🎨</div>
-                        <h3>Estampado DTF</h3>
-                        <p>Impresión de alta durabilidad y colores vivos con tus logos, diseños, nombres o fotos a pedido.</p>
-                    </div>
-                    <div class="service-card">
-                        <div class="icon">🏆</div>
-                        <h3>Pedidos por Mayor</h3>
-                        <p>Precios especiales para fraternidades, promociones, universidades, equipos deportivos y empresas.</p>
-                    </div>
-                    <div class="service-card">
-                        <div class="icon">🇧🇴</div>
-                        <h3>Envíos Nacionales</h3>
-                        <p>Realizamos despachos seguros a los 9 departamentos de Bolivia previa coordinación.</p>
-                    </div>
+        <!-- 2. SUBLIMACIÓN DE POLERAS (Transición hacia un tono vino) -->
+        <section class="content-section bg-section-2">
+            <div class="side-by-side">
+                <div class="side-by-side__text">
+                    <h2>Sublimación de Poleras</h2>
+                    <p>Impresión de alta definición directamente en la tela. Colores vivos y duraderos que no se agrietan. Ideal para diseños complejos, degradados o fotos.</p>
+                    <a href="https://wa.me/59176679653?text=Hola,%20quiero%20cotizar%20una%20sublimaci%C3%B3n%20de%20polera" target="_blank" class="btn-primary">Cotizar Sublimación</a>
+                </div>
+                <div class="side-by-side__image">
+                    <img src="https://picsum.photos/seed/sublimado/600/400" alt="Sublimación de Poleras">
                 </div>
             </div>
         </section>
 
-        <!-- Cotizador Rápido hacia WhatsApp -->
-        <section id="cotizador" class="section">
-            <div class="container">
-                <div class="quote-box">
-                    <h2>Arma tu Pedido y Cotiza por WhatsApp</h2>
-                    <p>Completa los detalles y te responderemos al instante con el precio exacto.</p>
-                    
-                    <form id="quoteForm" class="quote-form">
-                        <div class="form-group">
-                            <label for="tipoPedido">Tipo de Producto</label>
-                            <select id="tipoPedido" required>
-                                <option value="Polera Básica Lisa">Polera Básica Lisa (Desde Bs 20)</option>
-                                <option value="Polera con Estampado DTF">Polera con Estampado Personalizado</option>
-                                <option value="Pedido por Mayor (Docena/Fraternidad/Empresa)">Pedido por Mayor (12+ unidades)</option>
-                            </select>
-                        </div>
-
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="colorInput">Color</label>
-                                <input type="text" id="colorInput" value="Negro" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="cantidadInput">Cantidad (unidades)</label>
-                                <input type="number" id="cantidadInput" min="1" value="1" required>
-                            </div>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="tallasInput">Tallas y detalles del estampado (opcional)</label>
-                            <textarea id="tallasInput" rows="3" placeholder="Ej: 2 talla M, 3 talla L. Quiero estampar el logo de mi equipo en el pecho."></textarea>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="numeroWhatsapp">Enviar consulta a:</label>
-                            <select id="numeroWhatsapp">
-                                <option value="59176679653">Línea Principal (76679653)</option>
-                                <option value="59177794935">Línea Secundaria (77794935)</option>
-                            </select>
-                        </div>
-
-                        <button type="submit" class="btn-primary btn-full">Enviar Cotización por WhatsApp</button>
-                    </form>
+        <!-- 3. CONFECCIONES (Transición hacia un tono púrpura oscuro) -->
+        <section class="content-section bg-section-3">
+            <div class="side-by-side">
+                <div class="side-by-side__image">
+                    <img src="https://picsum.photos/seed/confeccion/600/400" alt="Confecciones">
+                </div>
+                <div class="side-by-side__text">
+                    <h2>Confecciones a Medida</h2>
+                    <p>Realizamos confecciones personalizadas para fraternidades, promociones, equipos deportivos y empresas. Tú pones el diseño, nosotros la calidad y la costura.</p>
+                    <a href="https://wa.me/59176679653?text=Hola,%20necesito%20una%20confecci%C3%B3n%20a%20medida" target="_blank" class="btn-primary">Pedir Confección</a>
                 </div>
             </div>
         </section>
 
-        <!-- Aquí se carga components/footer.html (Ubicación + Pie de página) -->
+        <!-- 4. SUBLIMACIONES GENERALES (Transición hacia tono gris muy oscuro) -->
+        <section class="content-section bg-section-4">
+            <div class="side-by-side">
+                <div class="side-by-side__text">
+                    <h2>Sublimaciones en General</h2>
+                    <p>No solo poleras. Personalizamos tazas, gorras, almohadas, rompecabezas y todo tipo de artículos para regalos corporativos o recuerdos especiales.</p>
+                    <a href="https://wa.me/59176679653?text=Hola,%20quiero%20sublimar%20otros%20art%C3%ADculos" target="_blank" class="btn-primary">Ver Artículos</a>
+                </div>
+                <div class="side-by-side__image">
+                    <img src="https://picsum.photos/seed/tazas/600/400" alt="Sublimaciones en General">
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. VISÍTANOS Y PIE DE PÁGINA -->
         <div id="footer-container"></div>
 
     </div>
