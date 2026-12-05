@@ -262,3 +262,7 @@ footer {
     .hero-content h1 { font-size: 2.5rem; }
     .bg-section-1, .bg-section-2, .bg-section-3, .bg-section-4 { padding-top: 4rem; }
 }
+/* Agregar al final de styles.css */
+section[id] {
+    scroll-margin-top: 80px; /* Ajusta esto si tu navbar es más alta o más baja */
+}
