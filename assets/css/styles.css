@@ -104,7 +104,7 @@ body {
     display: grid;
     grid-template-columns: 
         [full-start] minmax(1em, 1fr) 
-        [main-start] minmax(0, 50em) [main-end]
+        [main-start] minmax(0, 65em) [main-end]
         minmax(1em, 1fr) [full-end];
 }
 
@@ -130,14 +130,15 @@ body {
 .logo span { color: var(--primary); }
 .btn-whatsapp-nav { background: var(--whatsapp); color: #fff; padding: 8px 18px; border-radius: 25px; text-decoration: none; font-weight: 600; font-size: 0.9rem; }
 
-/* Secciones */
+/* =========================================
+   SECCIONES A PANTALLA COMPLETA (CORRECCIÓN)
+   ========================================= */
 section {
-    grid-column: main;
+    grid-column: full; /* IMPORTANTE: Ocupa todo el ancho de la pantalla */
     padding: 5rem 0;
 }
 
 section.fullscreen {
-    grid-column: full;
     height: 100svh;
     display: grid;
     place-content: center;
@@ -174,7 +175,7 @@ section.fullscreen {
 }
 
 /* =========================================
-   CONTENIDO SIDE-BY-SIDE
+   CONTENIDO CENTRADO DENTRO DE LAS SECCIONES
    ========================================= */
 .side-by-side {
     display: grid;
@@ -182,6 +183,9 @@ section.fullscreen {
     grid-template-columns: 1fr 1fr;
     gap: 3em;
     align-items: center;
+    width: 90%;            /* Para que en celular tenga márgenes */
+    max-width: 1050px;     /* Ancho máximo del contenido en computadora */
+    margin: 0 auto;        /* Centra el contenido en la pantalla */
 }
 
 .side-by-side__image img {
@@ -218,12 +222,12 @@ section.fullscreen {
 }
 
 /* =========================================
-   CORRECCIÓN: CONTENEDOR DEL FOOTER Y UBICACIÓN
+   CONTENEDOR DEL FOOTER Y UBICACIÓN
    ========================================= */
 #footer-container {
-    grid-column: full; /* Obliga al footer a ocupar todo el ancho de la pantalla */
+    grid-column: full;
     display: flex;
-    flex-direction: column; /* Apila la ubicación y el copyright uno debajo del otro */
+    flex-direction: column;
 }
 
 #ubicacion { 
@@ -239,7 +243,7 @@ section.fullscreen {
     align-items: center; 
     width: 90%; 
     max-width: 1050px; 
-    margin: 0 auto; 
+    margin: 0 auto; /* Centra el mapa y texto en pantalla completa */
 }
 
 .location-info h2 { color: #fff; margin-bottom: 1rem; }
@@ -256,13 +260,17 @@ footer {
     font-size: 0.9rem;
 }
 
+/* =========================================
+   RESPONSIVE (MÓVILES Y TABLETS)
+   ========================================= */
 @media (max-width: 768px) {
     .main-wrapper { margin-left: 0; }
     .side-by-side, .location-grid { grid-template-columns: 1fr; gap: 2em; }
     .hero-content h1 { font-size: 2.5rem; }
     .bg-section-1, .bg-section-2, .bg-section-3, .bg-section-4 { padding-top: 4rem; }
 }
-/* Agregar al final de styles.css */
+
+/* Atajos del menú no se oculten bajo la barra superior */
 section[id] {
-    scroll-margin-top: 80px; /* Ajusta esto si tu navbar es más alta o más baja */
+    scroll-margin-top: 80px; 
 }
