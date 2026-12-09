@@ -17,9 +17,7 @@
     color-scheme: dark;
 }
 
-html {
-    scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
     color: #ddd;
@@ -48,9 +46,7 @@ body {
     transition: transform 0.35s ease;
 }
 
-.sidebar.collapsed {
-    transform: translateX(calc(var(--sidebar-width) * -1));
-}
+.sidebar.collapsed { transform: translateX(calc(var(--sidebar-width) * -1)); }
 
 .sidebar-toggle {
     position: absolute;
@@ -72,9 +68,7 @@ body {
     justify-content: center;
 }
 
-.sidebar-toggle:hover {
-    background: var(--primary-dark);
-}
+.sidebar-toggle:hover { background: var(--primary-dark); }
 
 .sidebar-header h3 { font-size: 1.15rem; line-height: 1.3; }
 .sidebar-header span { color: var(--primary); }
@@ -108,9 +102,7 @@ body {
         minmax(1em, 1fr) [full-end];
 }
 
-.main-wrapper.expanded {
-    margin-left: 0;
-}
+.main-wrapper.expanded { margin-left: 0; }
 
 .navbar {
     background: rgba(17, 24, 39, 0.9);
@@ -131,10 +123,10 @@ body {
 .btn-whatsapp-nav { background: var(--whatsapp); color: #fff; padding: 8px 18px; border-radius: 25px; text-decoration: none; font-weight: 600; font-size: 0.9rem; }
 
 /* =========================================
-   SECCIONES A PANTALLA COMPLETA (CORRECCIÓN)
+   SECCIONES A PANTALLA COMPLETA
    ========================================= */
 section {
-    grid-column: full; /* IMPORTANTE: Ocupa todo el ancho de la pantalla */
+    grid-column: full;
     padding: 5rem 0;
 }
 
@@ -143,33 +135,48 @@ section.fullscreen {
     display: grid;
     place-content: center;
     text-align: center;
-    background: linear-gradient(to bottom, #000000 0%, #1d3557 50%, #000000 100%), #111827;
+    /* Degradado más llamativo para la portada */
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
 }
 
+.hero-content { display: flex; flex-direction: column; align-items: center; }
 .hero-content h1 { font-size: 3.5rem; line-height: 1.1; margin-bottom: 1rem; }
 .hero-content h1 span { color: var(--primary); }
-.hero-content p { font-size: 1.2rem; color: #cbd5e1; }
+.hero-content p { font-size: 1.2rem; color: #cbd5e1; margin-bottom: 2rem; }
+
+/* ESTILO PARA LA IMAGEN DE LA PORTADA */
+.hero-img {
+    max-width: 90%;
+    width: 600px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+    border: 3px solid rgba(255,255,255,0.1);
+}
 
 /* =========================================
-   TRANSICIONES SUAVES DE COLOR DE FONDO
+   TRANSICIONES SUAVES DE COLORES LLAMATIVOS
    ========================================= */
+/* 1. Azul Eléctrico */
 .bg-section-1 {
-    background: linear-gradient(to bottom, #000000 0%, #1d3557 20%, #1d3557 100%);
+    background: linear-gradient(to bottom, #0f0c29 0%, #1e3c72 20%, #1e3c72 100%);
     padding-top: 8rem;
 }
 
+/* 2. De Azul a Naranja Fuego */
 .bg-section-2 {
-    background: linear-gradient(to bottom, #1d3557 0%, #4a1c1c 100%);
+    background: linear-gradient(to bottom, #1e3c72 0%, #ff416c 100%);
     padding-top: 8rem;
 }
 
+/* 3. De Naranja a Púrpura Brillante */
 .bg-section-3 {
-    background: linear-gradient(to bottom, #4a1c1c 0%, #2a0f2e 100%);
+    background: linear-gradient(to bottom, #ff416c 0%, #6a11cb 100%);
     padding-top: 8rem;
 }
 
+/* 4. De Púrpura a Verde Azulado */
 .bg-section-4 {
-    background: linear-gradient(to bottom, #2a0f2e 0%, #111827 100%);
+    background: linear-gradient(to bottom, #6a11cb 0%, #00b09b 100%);
     padding-top: 8rem;
     padding-bottom: 8rem;
 }
@@ -183,25 +190,27 @@ section.fullscreen {
     grid-template-columns: 1fr 1fr;
     gap: 3em;
     align-items: center;
-    width: 90%;            /* Para que en celular tenga márgenes */
-    max-width: 1050px;     /* Ancho máximo del contenido en computadora */
-    margin: 0 auto;        /* Centra el contenido en la pantalla */
+    width: 90%;
+    max-width: 1050px;
+    margin: 0 auto;
 }
 
 .side-by-side__image img {
     width: 100%;
     border-radius: 15px;
     box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    border: 2px solid rgba(255,255,255,0.1);
 }
 
-.side-by-side__text h2 { font-size: 2.2rem; margin-bottom: 1rem; color: #fff; }
-.side-by-side__text p { font-size: 1.1rem; color: #cbd5e1; margin-bottom: 2rem; }
+.side-by-side__text h2 { font-size: 2.2rem; margin-bottom: 1rem; color: #fff; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+.side-by-side__text p { font-size: 1.1rem; color: #f1f5f9; margin-bottom: 2rem; text-shadow: 1px 1px 3px rgba(0,0,0,0.3); }
 
 .btn-primary {
     display: inline-block; background: var(--primary); color: #fff; padding: 12px 28px;
-    border-radius: 8px; text-decoration: none; font-weight: 600; transition: background 0.3s;
+    border-radius: 8px; text-decoration: none; font-weight: 600; transition: all 0.3s;
+    box-shadow: 0 4px 15px rgba(230, 57, 70, 0.4);
 }
-.btn-primary:hover { background: var(--primary-dark); }
+.btn-primary:hover { background: var(--primary-dark); transform: translateY(-3px); }
 
 /* =========================================
    ANIMACIONES SCROLL-DRIVEN
@@ -232,8 +241,9 @@ section.fullscreen {
 
 #ubicacion { 
     width: 100%;
-    background: #0b0f19; 
-    padding: 5rem 0; 
+    /* Transición del verde azulado al negro oscuro */
+    background: linear-gradient(to bottom, #00b09b 0%, #0b0f19 100%);
+    padding: 6rem 0; 
 }
 
 .location-grid { 
@@ -243,21 +253,36 @@ section.fullscreen {
     align-items: center; 
     width: 90%; 
     max-width: 1050px; 
-    margin: 0 auto; /* Centra el mapa y texto en pantalla completa */
+    margin: 0 auto;
 }
 
 .location-info h2 { color: #fff; margin-bottom: 1rem; }
 .info-list { list-style: none; }
 .info-list li { margin-bottom: 15px; color: #cbd5e1; }
-.info-list a { color: var(--whatsapp); text-decoration: none; }
+.info-list a { color: var(--whatsapp); text-decoration: none; font-weight: bold; }
+
+.map-container {
+    background: #fff;
+    padding: 10px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.btn-maps {
+    display: inline-block; background: var(--whatsapp); color: #fff; padding: 10px 20px;
+    border-radius: 8px; text-decoration: none; font-weight: 600; margin-top: 15px;
+    transition: background 0.3s;
+}
+.btn-maps:hover { background: #1ebe5d; }
 
 footer {
     width: 100%;
-    background: #000;
+    background: #0b0f19;
     color: #94a3b8;
     text-align: center;
     padding: 20px 0;
     font-size: 0.9rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
 }
 
 /* =========================================
@@ -267,10 +292,8 @@ footer {
     .main-wrapper { margin-left: 0; }
     .side-by-side, .location-grid { grid-template-columns: 1fr; gap: 2em; }
     .hero-content h1 { font-size: 2.5rem; }
+    .hero-img { width: 100%; }
     .bg-section-1, .bg-section-2, .bg-section-3, .bg-section-4 { padding-top: 4rem; }
 }
 
-/* Atajos del menú no se oculten bajo la barra superior */
-section[id] {
-    scroll-margin-top: 80px; 
-}
+section[id] { scroll-margin-top: 80px; }
