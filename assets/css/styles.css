@@ -130,24 +130,24 @@ section {
     padding: 5rem 0;
 }
 
-/* PORTADA: Centrado perfecto y llenado de pantalla */
+/* PORTADA: Ajustable, sin recortes */
 section.fullscreen {
-    height: 100svh;
     width: 100%;
-    padding: 0;
-    margin: 0;
-    display: flex; /* Flexbox para centrar la imagen */
+    min-height: 100svh; /* Mínimo el alto de la pantalla */
+    display: flex;      /* Centra la imagen */
+    flex-direction: column;
     justify-content: center;
     align-items: center;
-    background: #0f0c29;
+    background: #0f0c29; /* Fondo oscuro por si queda algún margen */
+    padding: 0;
+    margin: 0;
 }
 
-/* IMAGEN DE PORTADA: Única regla, sin duplicados */
+/* IMAGEN DE PORTADA: Se ve completa siempre */
 .hero-img {
     width: 100%;
-    height: 100%;
-    object-fit: cover; /* Llena toda la pantalla en computadora */
-    object-position: center;
+    max-height: 100svh; /* Evita que sea más alta que la pantalla en PC */
+    object-fit: contain; /* OBLIGA a mostrar la imagen completa sin recortar */
     display: block;
 }
 
