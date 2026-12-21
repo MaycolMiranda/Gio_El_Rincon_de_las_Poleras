@@ -1,54 +1,31 @@
-// =========================================
-// CARGAR COMPONENTES (HEADER Y FOOTER)
-// =========================================
 document.addEventListener("DOMContentLoaded", () => {
-    // Cargar Header y luego inicializar el Sidebar
-    fetch("components/header.html")
-        .then(res => res.text())
-        .then(data => {
-            document.getElementById("header-container").innerHTML = data;
-            inicializarSidebar();
-        })
-        .catch(error => console.error("Error cargando el header:", error));
-
-    // Cargar Footer
-    fetch("components/footer.html")
-        .then(res => res.text())
-        .then(data => {
-            document.getElementById("footer-container").innerHTML = data;
-        })
-        .catch(error => console.error("Error cargando el footer:", error));
+    const cargar = (id, url, despues) => fetch(url)
+        .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+        .catch(e => { if (window.RESPALDO) return window.RESPALDO[url]; throw e; })
+        .then(html => { document.getElementById(id).innerHTML = html; if (despues) despues(); })
+        .catch(e => console.error("Error cargando " + url, e));
+    cargar("header-container", "components/header.html", iniciarMenu);
+    cargar("footer-container", "components/footer.html");
 });
 
-// =========================================
-// CONTROL DEL SIDEBAR PLEGABLE IZQUIERDO
-// =========================================
-function inicializarSidebar() {
-    const sidebar = document.getElementById('sidebar');
-    const sidebarToggle = document.getElementById('sidebarToggle');
-    const toggleIcon = document.getElementById('toggleIcon');
-    const mainWrapper = document.getElementById('mainWrapper');
-    const sidebarLinks = document.querySelectorAll('.sidebar-link');
-
-    if (window.innerWidth <= 768) {
-        sidebar.classList.add('collapsed');
-        mainWrapper.classList.add('expanded');
-        toggleIcon.textContent = '▶';
+function iniciarMenu() {
+    const navbar = document.getElementById("navbar");
+    const boton = document.getElementById("navToggle");
+    const links = document.getElementById("navLinks");
+    // En el inicio, los enlaces solo bajan sin recargar la página
+    if (document.getElementById("inicio")) {
+        navbar.querySelectorAll('a[href^="index.html#"]').forEach(a =>
+            a.setAttribute("href", a.getAttribute("href").replace("index.html", "")));
     }
-
-    sidebarToggle.addEventListener('click', () => {
-        sidebar.classList.toggle('collapsed');
-        mainWrapper.classList.toggle('expanded');
-        toggleIcon.textContent = sidebar.classList.contains('collapsed') ? '▶' : '◀';
-    });
-
-    sidebarLinks.forEach(link => {
-        link.addEventListener('click', () => {
-            if (window.innerWidth <= 768) {
-                sidebar.classList.add('collapsed');
-                mainWrapper.classList.add('expanded');
-                toggleIcon.textContent = '▶';
-            }
-        });
-    });
+    const pintar = () => navbar.classList.toggle("solid",
+        window.scrollY > 60 || !document.getElementById("inicio"));
+    window.addEventListener("scroll", pintar, { passive: true });
+    pintar();
+    const menu = abrir => {
+        links.classList.toggle("open", abrir);
+        navbar.classList.toggle("menu-open", abrir);
+        boton.setAttribute("aria-expanded", abrir);
+    };
+    boton.addEventListener("click", () => menu(!links.classList.contains("open")));
+    links.addEventListener("click", () => menu(false));
 }
